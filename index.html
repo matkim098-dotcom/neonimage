@@ -4,193 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UHD STUDIO — ULTRA</title>
+<title>NEON UHD STUDIO</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --blue:#27c8ff;
-  --cyan:#75e7ff;
-  --bg:#030814;
-  --panel:#0a1426;
-  --text:#edf8ff;
-  --muted:#829bb7;
-}
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% -10%,#063d69 0%,transparent 50%),
-    radial-gradient(ellipse at 100% 50%,#05264a 0%,transparent 35%),
-    #030814;
-  color:var(--text);
-  font-family:'Space Grotesk',sans-serif;
-  padding:24px 17px 40px;
-  overflow-x:hidden;
+  min-height:100vh;padding:25px 16px 40px;
+  color:#edf8ff;font-family:'Space Grotesk',sans-serif;
+  background:radial-gradient(ellipse at 50% -10%,#06436e,transparent 55%),#030814;
 }
-body:before{
-  content:"";
-  position:fixed;inset:0;
-  background-image:
-    linear-gradient(#4bcfff08 1px,transparent 1px),
-    linear-gradient(90deg,#4bcfff08 1px,transparent 1px);
-  background-size:40px 40px;
-  pointer-events:none;
-  mask-image:linear-gradient(to bottom,black,transparent 90%);
-}
-.container{width:100%;max-width:510px;margin:auto;position:relative}
-.topbar{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:55px;
-}
-.brand{
-  font-family:'Orbitron',sans-serif;
-  font-size:11px;font-weight:800;letter-spacing:2px;
-  color:var(--cyan);
-}
-.status{
-  font-size:9px;color:#66e6ad;
-  letter-spacing:1.5px;
-  border:1px solid #66e6ad40;
-  padding:7px 10px;border-radius:30px;
-  background:#66e6ad0b;
-}
-.hero{text-align:center;margin-bottom:35px}
-.tag{
-  display:inline-block;
-  padding:8px 13px;border-radius:30px;
-  background:#0c3150;border:1px solid #1c6c9a;
-  color:#72dfff;font-size:9px;
-  letter-spacing:3px;font-weight:700;
-}
-h1{
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(30px,8vw,43px);
-  font-weight:900;line-height:1.25;
-  margin:20px 0 12px;
-  letter-spacing:-1.5px;
-}
-h1 span{
-  color:var(--blue);
-  text-shadow:0 0 25px #22baff80;
-}
-.hero p{
-  color:var(--muted);font-size:12px;
-  line-height:1.8;letter-spacing:.5px;
-}
-.line{
-  width:75px;height:3px;margin:22px auto 0;
-  background:linear-gradient(90deg,transparent,var(--blue),transparent);
-  box-shadow:0 0 15px var(--blue);
-}
-.card{
-  padding:19px;
-  border-radius:24px;
-  background:linear-gradient(145deg,#10233aab,#071323e8);
-  border:1px solid #2a659055;
-  box-shadow:0 20px 60px #0008,0 0 30px #008cff12;
-  backdrop-filter:blur(20px);
-}
-.card-head{
-  display:flex;justify-content:space-between;
-  align-items:center;margin-bottom:17px;
-}
-.card-head h2{
-  font-family:'Orbitron',sans-serif;
-  font-size:11px;letter-spacing:2px;
-}
-.card-head span{
-  color:#6f91ad;font-size:9px;letter-spacing:1px;
-}
-.preview{
-  min-height:255px;
-  border-radius:17px;
-  border:1px dashed #32769d;
-  background:
-    radial-gradient(ellipse at center,#102d48,#06101e 75%);
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;position:relative;
-}
-.preview:before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(135deg,#28bfff0c,transparent 50%);
-  pointer-events:none;
-}
-.placeholder{text-align:center;z-index:1;padding:20px}
-.upload-icon{
-  width:60px;height:60px;border-radius:18px;
-  margin:0 auto 17px;
-  display:grid;place-items:center;
-  background:#123b59;border:1px solid #2d9bce;
-  color:#70dcff;font-size:27px;
-  box-shadow:0 0 25px #008cff30;
-}
-.placeholder strong{
-  display:block;font-family:'Orbitron',sans-serif;
-  font-size:10px;letter-spacing:2px;
-}
-.placeholder small{
-  display:block;color:#7895b0;font-size:11px;margin-top:9px;
-}
-.preview img{
-  display:none;width:100%;height:auto;
-  object-fit:contain;position:relative;z-index:2;
-}
-.upload{
-  display:block;text-align:center;
-  margin-top:17px;padding:16px;
-  border-radius:13px;
-  background:#102c46;border:1px solid #2677a7;
-  color:#78dcff;font-weight:700;
-  font-size:11px;letter-spacing:2px;
-  cursor:pointer;transition:.25s;
-}
-.upload:active{transform:scale(.98)}
+.container{max-width:510px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
+.brand{font:800 11px Orbitron;color:#75e7ff;letter-spacing:2px}
+.status{font-size:9px;color:#68e6ae;border:1px solid #68e6ae50;padding:7px 10px;border-radius:30px}
+.hero{text-align:center;margin-bottom:32px}
+.tag{display:inline-block;padding:8px 13px;border-radius:30px;background:#0c3150;border:1px solid #1c6c9a;color:#72dfff;font-size:9px;letter-spacing:3px}
+h1{font:900 clamp(30px,8vw,43px) Orbitron;margin:20px 0 12px;line-height:1.3}
+h1 span{color:#27c8ff;text-shadow:0 0 25px #22baff80}
+.hero p{color:#829bb7;font-size:12px;line-height:1.8}
+.line{width:75px;height:3px;margin:22px auto;background:linear-gradient(90deg,transparent,#27c8ff,transparent)}
+.card{padding:19px;border-radius:24px;background:linear-gradient(145deg,#10233a,#071323);border:1px solid #2a659055;box-shadow:0 20px 60px #0008,0 0 30px #008cff12}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.card-head h2{font:700 11px Orbitron;letter-spacing:2px}
+.card-head span{color:#6f91ad;font-size:9px}
+.preview{min-height:245px;border-radius:17px;border:1px dashed #32769d;background:radial-gradient(ellipse at center,#102d48,#06101e 75%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.placeholder{text-align:center;padding:20px}
+.upload-icon{width:60px;height:60px;border-radius:18px;margin:0 auto 17px;display:grid;place-items:center;background:#123b59;border:1px solid #2d9bce;color:#70dcff;font-size:27px}
+.placeholder strong{display:block;font:700 10px Orbitron;letter-spacing:2px}
+.placeholder small{display:block;color:#7895b0;font-size:11px;margin-top:9px}
+.preview img{display:none;width:100%;height:auto}
+.upload{display:block;text-align:center;margin-top:17px;padding:16px;border-radius:13px;background:#102c46;border:1px solid #2677a7;color:#78dcff;font-weight:700;font-size:11px;letter-spacing:2px;cursor:pointer}
 .upload input{display:none}
-.enhance{
-  position:relative;width:100%;
-  margin-top:13px;padding:20px;
-  border:1px solid #7ceaff55;border-radius:13px;
-  background:linear-gradient(100deg,#0877ed,#08baf0,#45d9ff);
-  color:#fff;font-family:'Orbitron',sans-serif;
-  font-size:14px;font-weight:900;letter-spacing:4px;
-  cursor:pointer;overflow:hidden;
-  box-shadow:0 8px 30px #008cff40,inset 0 1px #ffffff55;
-  transition:.25s;
-}
-.enhance:active{transform:scale(.98)}
-.enhance:disabled{opacity:.35;cursor:not-allowed}
-.enhance:after{
-  content:"";position:absolute;top:0;left:-100%;
-  width:60%;height:100%;
-  background:linear-gradient(90deg,transparent,#ffffff40,transparent);
-  transform:skewX(-25deg);
-  animation:shine 4s infinite;
-}
-@keyframes shine{
-  0%,65%{left:-100%}
-  100%{left:150%}
-}
-.info{
-  text-align:center;color:#7894b0;
-  font-size:10px;line-height:1.8;
-  margin-top:17px;
-}
-.result{display:none;margin-top:14px}
-.download{
-  display:block;text-align:center;padding:15px;
-  border:1px solid #34caff70;border-radius:12px;
-  background:#0c3450;color:#80e1ff;
-  text-decoration:none;font-size:11px;
-  font-weight:700;letter-spacing:2px;
-}
-.bottom{
-  text-align:center;margin-top:35px;
-  color:#526b86;font-size:9px;letter-spacing:2px;
-  line-height:2;
-}
+.enhance{width:100%;margin-top:13px;padding:20px;border:1px solid #7ceaff55;border-radius:13px;background:linear-gradient(100deg,#0877ed,#08baf0,#45d9ff);color:white;font:900 14px Orbitron;letter-spacing:4px;cursor:pointer;box-shadow:0 8px 30px #008cff40}
+.enhance:disabled{opacity:.4;cursor:not-allowed}
+.info{text-align:center;color:#83a6c5;font-size:11px;line-height:1.8;margin-top:17px;overflow-wrap:anywhere}
+.download{display:none;text-align:center;padding:15px;margin-top:14px;border:1px solid #34caff70;border-radius:12px;background:#0c3450;color:#80e1ff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:2px}
+.bottom{text-align:center;margin-top:32px;color:#526b86;font-size:9px;letter-spacing:2px;line-height:2}
 .bottom b{color:#4bcaff}
 </style>
 </head>
@@ -199,109 +51,169 @@ h1 span{
 <div class="container">
 
 <div class="topbar">
-  <div class="brand">◆ YANZ STUDIO</div>
-  <div class="status">● SYSTEM ONLINE</div>
+  <div class="brand">◆ NEON STUDIO</div>
+  <div class="status">● AI READY</div>
 </div>
 
 <section class="hero">
-  <div class="tag">NEXT GENERATION TECHNOLOGY</div>
-  <h1>YANZ <span>UHD</span><br>STUDIO</h1>
+  <div class="tag">NEXT GENERATION AI</div>
+  <h1>NEON <span>UHD</span><br>STUDIO</h1>
   <p>Transform your images into a clearer,<br>more beautiful visual experience.</p>
   <div class="line"></div>
 </section>
 
 <main class="card">
   <div class="card-head">
-    <h2>IMAGE WORKSPACE</h2>
-    <span>01 / UPLOAD</span>
+    <h2>AI WORKSPACE</h2>
+    <span>REAL-ESRGAN ×4</span>
   </div>
 
   <div class="preview">
     <div class="placeholder" id="placeholder">
       <div class="upload-icon">↥</div>
       <strong>YOUR IMAGE GOES HERE</strong>
-      <small>Choose an image from your device</small>
+      <small>Select an image to get started</small>
     </div>
     <img id="photo" alt="Image preview">
   </div>
 
   <label class="upload">
     + &nbsp; SELECT YOUR IMAGE
-    <input type="file" id="file" accept="image/*">
+    <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
   </label>
 
   <button class="enhance" id="enhance" disabled>
     ✦ &nbsp; ENHANCE
   </button>
 
-  <p class="info" id="status">
-    Select your image to begin.
-  </p>
+  <p class="info" id="status">Select an image to begin.</p>
 
-  <div class="result" id="result">
-    <a class="download" id="download" download="neon-uhd-image.png">
-      ↓ &nbsp; DOWNLOAD IMAGE
-    </a>
-  </div>
+  <a class="download" id="download" download="NEON-UHD-ENHANCED.png">
+    ↓ &nbsp; DOWNLOAD ENHANCED IMAGE
+  </a>
 </main>
 
 <footer class="bottom">
-  POWERED BY <b>YANZ UHD STUDIO</b><br>
-  PREMIUM VISUAL EXPERIENCE · 2026
+  POWERED BY <b>NEON UHD STUDIO</b><br>
+  LOCAL AI IMAGE ENHANCEMENT · 2026
 </footer>
 
 </div>
 
-<script>
+<script type="module">
+import { pipeline } from
+"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+
 const fileInput=document.getElementById("file");
 const photo=document.getElementById("photo");
 const placeholder=document.getElementById("placeholder");
 const button=document.getElementById("enhance");
 const statusText=document.getElementById("status");
-const result=document.getElementById("result");
 const download=document.getElementById("download");
 
 let selectedFile=null;
-let imageUrl=null;
+let originalUrl=null;
+let resultUrl=null;
+let upscaler=null;
 
 fileInput.addEventListener("change",()=>{
   const file=fileInput.files[0];
   if(!file)return;
 
   if(!file.type.startsWith("image/")){
-    statusText.textContent="Please select a valid image.";
+    statusText.textContent="Please choose a valid image.";
     return;
   }
 
-  if(imageUrl)URL.revokeObjectURL(imageUrl);
-  selectedFile=file;
-  imageUrl=URL.createObjectURL(file);
+  if(originalUrl)URL.revokeObjectURL(originalUrl);
+  if(resultUrl)URL.revokeObjectURL(resultUrl);
 
-  photo.src=imageUrl;
+  selectedFile=file;
+  originalUrl=URL.createObjectURL(file);
+  photo.src=originalUrl;
   photo.style.display="block";
   placeholder.style.display="none";
+
   button.disabled=false;
-  result.style.display="none";
+  download.style.display="none";
   statusText.textContent="IMAGE READY — PRESS ENHANCE";
 });
 
-button.addEventListener("click",()=>{
+button.addEventListener("click",async()=>{
   if(!selectedFile)return;
 
-  const prompt=
-    "Please enhance this uploaded photo. Improve image clarity, " +
-    "natural sharpness, fine details, lighting, dynamic range, " +
-    "and realistic vivid colors. Preserve the original subject " +
-    "and composition. Return the enhanced image.";
+  button.disabled=true;
+  download.style.display="none";
 
-  statusText.textContent=
-    "Opening ChatGPT. Upload your selected image there to enhance it.";
+  try{
+    statusText.textContent="Loading AI model... First use may take a while.";
 
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(prompt).catch(()=>{});
+    if(!upscaler){
+      upscaler=await pipeline(
+        "image-to-image",
+        "thisismert/real-esrgan-onnx"
+      );
+    }
+
+    statusText.textContent="Preparing your image...";
+
+    const image=new Image();
+    image.src=originalUrl;
+    await image.decode();
+
+    // Saiz permulaan yang lebih ringan untuk telefon.
+    const maxSide=512;
+    const ratio=Math.min(
+      1,
+      maxSide/Math.max(image.naturalWidth,image.naturalHeight)
+    );
+
+    const canvas=document.createElement("canvas");
+    canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));
+    canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(image,0,0,canvas.width,canvas.height);
+
+    statusText.textContent="AI is enhancing your image. Please wait...";
+
+    const output=await upscaler(canvas);
+
+    const resultCanvas=document.createElement("canvas");
+    resultCanvas.width=output.width;
+    resultCanvas.height=output.height;
+
+    const resultCtx=resultCanvas.getContext("2d");
+    const pixels=new Uint8ClampedArray(output.data);
+
+    resultCtx.putImageData(
+      new ImageData(pixels,output.width,output.height),
+      0,0
+    );
+
+    const blob=await new Promise(resolve=>
+      resultCanvas.toBlob(resolve,"image/png")
+    );
+
+    if(!blob)throw new Error("Could not create the result image.");
+
+    if(resultUrl)URL.revokeObjectURL(resultUrl);
+    resultUrl=URL.createObjectURL(blob);
+
+    photo.src=resultUrl;
+    download.href=resultUrl;
+    download.style.display="block";
+
+    statusText.textContent=
+      "ENHANCEMENT COMPLETE — YOUR IMAGE IS READY!";
+
+  }catch(error){
+    console.error(error);
+    statusText.textContent=
+      "AI failed: "+(error.message||"Please try a smaller image or reload the page.");
+  }finally{
+    button.disabled=false;
   }
-
-  window.open("https://chatgpt.com/","_blank");
 });
 </script>
 </body>
